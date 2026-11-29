@@ -3,6 +3,7 @@ import './App.css';
 import Goal from './components/Goal';
 import Greeting from './components/Greeting';
 import AiSearch from './components/AiSearch';
+import Footer from './components/Footer';
 
 
 function App() {
@@ -23,7 +24,9 @@ function App() {
           <div className="ai-search">
             <AiSearch />
           </div>
+          
         </div>
+          <Footer seed={42} animate/>
       </div>
     </>
   )
