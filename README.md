@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# Personalized Chrome New Tab
+> <One-line A personal new tab react typesctipt based website">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live:** https://personalized-chrome-tab.vercel.app/
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Overview
+This is single-page app containing following features
 
-## React Compiler
+- **Pixel canvas greeting** - There is canvas where there are particles forming that Name , they change color when in contact with cursor, The particles also change thier shapes with time in wave like circle, rectangle, plus, diamond.
+- **Alive Greeting** - there is a headline which changes with the time of day and rotates its phrasing daily
+- **Goal Tracker** - you can track your progress to track to get specific thing which requires target hours
+- **Ai Search** - Instead of Google search I applied here AI search, which takes your prompt to platform you have selected
+- **WaveFooter** - constantly changing height for each row lines- inspired from whisper flow
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Interactive pixel canvas
+- Text is on an offscreen canvas(hidden), then it is sampled into `Pixel[]` via `getImageData` — only pixels with opacity greater than particular threshold are kept.
+- Every pixel has (x,y) current cordinates and (homeX, homeY) default cordinates which i'll be using later for animations
+- **Shape morphing:** particles cycle through `square → circle → cross → diamond → rect` on per-particle timings which creates a (non-random) wave.
+- **Hover interaction:** moving the cursor over the canvas turns nearby pixels into rainbow colors; they smoothly come back to their original color when the cursor leaves.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Time-aware greeting
+- This has six time slots (`lateNight`, `earlyMorning`, `morning`, `afternoon`, `evening`, `night`) changing according to the browser's local hour.
+- Multiple greetings per slot; it stays stable across re-reloading but changes day-to-day.
+- Re-checks every minute, so the greeting flips automatically.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Goal tracker
+- Goal thumbnail is on left side with rounder corners in black background which blends it with app background color
+- It shows percentage of progress by doing (current hours / target hours)
+- current hours and target hours can be edited in edit tab which opens when clicked on 'edit' btn at top right corner
 
-```
+### AI search-box
+- This is quick way to open desiered Ai platform and put that prompt over there
+- There are multiple platforms in dropdown like ChatGpt, Gemini, Deepseek, Grok, etc.
+- This uses query parameter URLS for pasting this prompt in chatbox of platform. 
+- Whereas some platforms don't have this type of URL like deepseek so when 'Go' pressed it navigates to deepseek and the prompt goes into your clipboard you can paste it manually over there.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Wave Footer
+- This uses mulberry32 function for determining the height of each bar
+- Animation makes it transform height smoothly
+- It adjusts with change in width of the browser or element.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+----
+This project uses font named 'Handlee' downloaded from goolge fonts
+Image of macbook was taken from official webiste of apple.com
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+
+# Screenshot
+![alt text](image.png)
