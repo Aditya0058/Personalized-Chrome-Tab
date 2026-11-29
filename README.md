@@ -1,5 +1,5 @@
 # Personalized Chrome New Tab
-> <One-line A personal new tab react typesctipt based website">
+> A personal new tab react typesctipt based website"
 
 **Live:** https://personalized-chrome-tab.vercel.app/
 
@@ -16,7 +16,6 @@ This is single-page app containing following features
 ---
 
 ## Features
-
 
 ### Interactive pixel canvas
 - Text is on an offscreen canvas(hidden), then it is sampled into `Pixel[]` via `getImageData` — only pixels with opacity greater than particular threshold are kept.
