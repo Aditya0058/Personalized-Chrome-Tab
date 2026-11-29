@@ -28,7 +28,7 @@ function Goal(){
         <div className={`card ${expanded ? 'expanded' : ''}`}>
             <div className="card-visible">
                 <div className="card-thumbnail">
-                    <img src="src/assets/goal-thumbnail.png" alt="" />
+                    <img src="assets/goal-thumbnail.png" alt="" />
                 </div >  
                 <div className="card-content"> 
                         <div className="percentage">
