@@ -3,7 +3,8 @@
   width: 100%;
   height: 140px;         
   overflow: hidden;
-  color: #111;            
+  /* color: #111;             */
+  color: #f6f6f6;            
 }
 
 .wave-footer__track {
